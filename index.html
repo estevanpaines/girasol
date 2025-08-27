@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Meu Girassol</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@400&display=swap" rel="stylesheet">
+    <style>
+        body, html {
+            height: 100%;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #FDF4D9;
+            color: #4A2E00;
+            font-family: 'Dancing Script', cursive;
+            text-align: center;
+            flex-direction: column;
+            padding: 20px;
+            box-sizing: border-box;
+            transition: opacity 1s ease-in-out; /* Transição suave */
+        }
+
+        /* Esconde a mensagem principal no início */
+        .content {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        /* Estilo do botão de play */
+        #playButton {
+            font-size: 50px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: #4A2E00;
+            transition: transform 0.3s;
+        }
+
+        #playButton:hover {
+            transform: scale(1.1);
+        }
+
+        .main-phrase {
+            font-size: 5vw;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        .secondary-phrase {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2vw;
+            color: #6B4E00;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+            .main-phrase {
+                font-size: 8vw;
+            }
+            .secondary-phrase {
+                font-size: 4vw;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <button id="playButton">▶️</button>
+
+    <div class="content" id="mainContent">
+        <div class="main-phrase">Te amo minha girassolzinha ❤️🌻</div>
+        <div class="secondary-phrase">Presente em criação.</div>
+    </div>
+
+    <audio id="background-music" loop>
+        <source src="MSC/Fitz and the Tantrums - Out of My League (432hz) [vwsrTcokx5U].mp3" type="audio/mpeg">
+        Seu navegador não suporta o elemento de áudio.
+    </audio>
+
+    <script>
+        // Pega os elementos da página que vamos usar
+        const playButton = document.getElementById('playButton');
+        const mainContent = document.getElementById('mainContent');
+        const music = document.getElementById('background-music');
+
+        // Adiciona um "ouvinte" que espera pelo clique no botão
+        playButton.addEventListener('click', function() {
+            // Define o volume baixinho antes de tocar
+            music.volume = 0.3; // 10% do volume total
+            music.play();
+
+            // Esconde o botão de play com uma transição suave
+            playButton.style.opacity = '0';
+            playButton.style.transition = 'opacity 0.5s';
+            
+            // Remove o botão da tela após a transição
+            setTimeout(() => {
+                playButton.style.display = 'none';
+            }, 500); // 500 milissegundos = 0.5 segundos
+
+            // Mostra o conteúdo principal com uma transição suave
+            mainContent.style.visibility = 'visible';
+            mainContent.style.opacity = '1';
+            mainContent.style.transition = 'opacity 1.5s';
+        });
+    </script>
+
+</body>
+</html>
